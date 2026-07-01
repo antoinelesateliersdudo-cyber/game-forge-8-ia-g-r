@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameForge prépare une demande de jeu pour ChatGPT ou Grok, puis transforme la réponse HTML en jeu jouable et téléchargeable.">
+  <meta name="robots" content="index,follow">
+  <title>GameForge — Créateur de jeux gratuit avec ChatGPT ou Grok</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="nav">
+    <a class="brand" href="/">GAMEFORGE <span>FREE</span></a>
+    <div>
+      <a href="#create">Créer</a>
+      <a href="#how">Mode d’emploi</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </div>
+  </nav>
+  <div class="heroContent">
+    <p class="eyebrow">CRÉATEUR DE JEUX GRATUIT</p>
+    <h1>Décris ton jeu.<br><span>ChatGPT ou Grok le programme.</span></h1>
+    <p class="lead">GameForge prépare la consigne, ouvre l’assistant choisi, puis transforme le code obtenu en jeu jouable et téléchargeable.</p>
+    <a class="cta" href="#create">Commencer</a>
+  </div>
+</header>
+
+<main>
+<section id="create" class="section">
+  <div class="sectionHead">
+    <p class="eyebrow">ÉTAPE 1</p>
+    <h2>Décris le jeu que tu veux</h2>
+    <p>Précise le personnage, l’univers, les actions, les ennemis, l’objectif, les commandes et le style graphique.</p>
+  </div>
+
+  <div class="panel">
+    <label for="idea">Ton idée de jeu</label>
+    <textarea id="idea" maxlength="2200" placeholder="Exemple : Un chevalier explore une forêt sombre. Il court, saute, récupère 15 cristaux, combat des fantômes avec une épée et affronte un boss devant un portail magique."></textarea>
+    <div class="voiceBar">
+      <button id="voiceStart" type="button" class="voiceButton"><span>🎙️</span><span id="voiceStartLabel">Dicter mon jeu</span></button>
+      <button id="voiceStop" type="button" class="secondary hidden">Arrêter</button>
+      <button id="voiceClear" type="button" class="secondary">Effacer</button>
+      <div class="voiceState"><span id="voiceDot" class="voiceDot"></span><span id="voiceStatus">Microphone inactif</span></div>
+    </div>
+    <div id="voiceHelp" class="voiceHelp">Clique sur « Dicter mon jeu », autorise le microphone, puis parle normalement.</div>
+    <div class="count"><span id="ideaCount">0</span>/2200</div>
+
+    <div class="options">
+      <label>Difficulté
+        <select id="difficulty">
+          <option>facile</option>
+          <option selected>normale</option>
+          <option>difficile</option>
+        </select>
+      </label>
+      <label>Style visuel
+        <select id="visualStyle">
+          <option selected>moderne et coloré</option>
+          <option>pixel art rétro</option>
+          <option>science-fiction sombre</option>
+          <option>dessin animé</option>
+          <option>minimaliste élégant</option>
+          <option>hyper réaliste cinématique</option>
+        </select>
+      </label>
+      <label>Niveau de réalisme
+        <select id="realism">
+          <option selected>standard</option>
+          <option>réaliste</option>
+          <option>hyper réaliste</option>
+        </select>
+      </label>
+      <label>Moteur graphique
+        <select id="renderEngine">
+          <option selected>3D WebGL cinématique</option>
+          <option>pseudo-3D Canvas très détaillé</option>
+          <option>2D cinématique haute qualité</option>
+        </select>
+      </label>
+      <label>Temps de génération
+        <select id="generationDepth">
+          <option>normal</option>
+          <option selected>long et soigné</option>
+          <option>très long, qualité maximale</option>
+        </select>
+      </label>
+      <label>Contrôles
+        <select id="controls">
+          <option selected>clavier + manette</option>
+          <option>clavier uniquement</option>
+          <option>manette uniquement</option>
+        </select>
+      </label>
+      <label>Type d’écran
+        <select id="orientation">
+          <option selected>adaptatif ordinateur et téléphone</option>
+          <option>horizontal 16:9</option>
+          <option>vertical 9:16</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="prepare" class="primary">Préparer la consigne intelligente</button>
+  </div>
+
+  <div class="panel gamepadPanel">
+    <div class="sectionMini">
+      <p class="eyebrow">TEST DE MANETTE</p>
+      <h2>Branche ta manette et appuie sur un bouton</h2>
+      <p>Compatible avec les manettes USB et Bluetooth reconnues par le navigateur.</p>
+    </div>
+    <div class="gamepadStatus">
+      <div id="gamepadDot" class="statusDot"></div>
+      <div>
+        <strong id="gamepadName">Aucune manette détectée</strong>
+        <p id="gamepadHint">Branche la manette puis appuie sur un bouton.</p>
+      </div>
+    </div>
+    <div id="gamepadTester" class="gamepadTester hidden">
+      <div class="sticks">
+        <div class="stickBox"><span>Joystick gauche</span><div class="stick"><div id="leftStick" class="stickPoint"></div></div></div>
+        <div class="stickBox"><span>Joystick droit</span><div class="stick"><div id="rightStick" class="stickPoint"></div></div></div>
+      </div>
+      <div id="buttonGrid" class="buttonGrid"></div>
+    </div>
+  </div>
+
+  <div id="step2" class="panel hidden">
+    <div class="sectionMini">
+      <p class="eyebrow">ÉTAPE 2</p>
+      <h2>Choisis ton assistant</h2>
+      <p>La consigne est copiée automatiquement. Colle-la dans ChatGPT ou Grok, puis demande-lui de générer le jeu.</p>
+    </div>
+
+    <div class="assistantButtons">
+      <button id="openChatGPT" class="assistant chatgpt"><span>◉</span> Créer avec ChatGPT</button>
+      <button id="openGrok" class="assistant grok"><span>𝕏</span> Créer avec Grok</button>
+      <button id="copyPrompt" class="secondary">Copier seulement la consigne</button>
+    </div>
+
+    <div class="refinementBox">
+      <h3>Mode qualité maximale en plusieurs passes</h3>
+      <p>Après la première génération, reste dans la même conversation ChatGPT ou Grok et utilise ces deux améliorations successives.</p>
+      <div class="assistantButtons">
+        <button id="copyVisualPass" class="secondary">Passage 2 — améliorer les graphismes</button>
+        <button id="copyFinalPass" class="secondary">Passage 3 — corriger et finaliser</button>
+      </div>
+    </div>
+
+    <details>
+      <summary>Voir la consigne préparée</summary>
+      <textarea id="generatedPrompt" readonly></textarea>
+    </details>
+
+    <div class="notice">
+      <strong>Important :</strong> une nouvelle page s’ouvre. Colle la consigne avec <kbd>Ctrl</kbd> + <kbd>V</kbd>, envoie-la, puis copie toute la réponse contenant le code HTML.
+    </div>
+  </div>
+
+  <div id="step3" class="panel hidden">
+    <div class="sectionMini">
+      <p class="eyebrow">ÉTAPE 3</p>
+      <h2>Colle le code obtenu</h2>
+      <p>Tu peux coller toute la réponse, même si elle contient des explications ou un bloc <code>```html</code>. GameForge retrouvera automatiquement le fichier HTML.</p>
+    </div>
+
+    <textarea id="aiResponse" class="codeInput" placeholder="Colle ici la réponse complète de ChatGPT ou Grok..."></textarea>
+    <div class="actions">
+      <button id="buildGame" class="primary">Créer et lancer le jeu</button>
+      <button id="clearResponse" class="secondary">Effacer</button>
+    </div>
+    <div id="parseError" class="error hidden"></div>
+  </div>
+
+  <div id="step4" class="panel hidden">
+    <div class="resultBar">
+      <div>
+        <p class="eyebrow">ÉTAPE 4</p>
+        <h2 id="gameTitle">Jeu généré</h2>
+      </div>
+      <div class="actions">
+        <button id="restartPreview" class="secondary">Relancer</button>
+        <button id="fullscreen" class="secondary">Plein écran</button>
+        <button id="download" class="primary smallButton">Télécharger le jeu</button>
+      </div>
+    </div>
+    <iframe id="preview" sandbox="allow-scripts allow-pointer-lock" title="Jeu généré"></iframe>
+  </div>
+</section>
+
+<section id="how" class="section darker">
+  <div class="sectionHead">
+    <p class="eyebrow">MODE D’EMPLOI</p>
+    <h2>Quatre étapes simples</h2>
+  </div>
+  <div class="steps">
+    <article><b>01</b><h3>Décris</h3><p>Explique ton idée de jeu avec le plus de détails possible.</p></article>
+    <article><b>02</b><h3>Ouvre l’IA</h3><p>GameForge copie la consigne et ouvre ChatGPT ou Grok.</p></article>
+    <article><b>03</b><h3>Copie le code</h3><p>Copie la réponse générée puis colle-la dans GameForge.</p></article>
+    <article><b>04</b><h3>Joue</h3><p>Lance le jeu, teste-le et télécharge le fichier HTML.</p></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="/">GAMEFORGE <span>FREE</span></a>
+  <p>Aucune clé API et aucun paiement requis par GameForge. L’utilisation de ChatGPT ou Grok dépend des limites de leur formule gratuite.</p>
+  <div><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
